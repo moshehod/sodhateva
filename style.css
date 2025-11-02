@@ -1,0 +1,313 @@
+/* --------------------------------------------------------------
+# BASE STYLES & VARIABLES
+-------------------------------------------------------------- */
+:root {
+  /* type, colour & rhythm */
+ --heading-color: #111; /* Keep this as a general default if other headings use it */
+  --primary-color: #8C907E; /* Your existing primary color */
+  --dark-green: #004d40; /* Your existing dark green */
+  --brand-green-heading: #2c5f2d; /* Add your specific green color here */
+
+
+  --body-font-family: "Jost", Roboto, sans-serif;
+  --body-font-size: 18px;
+  --body-color: #8f8f8f;
+
+  /* brand palette */
+  --primary-color: #8C907E;
+  --light-color: #F1F1F0;
+  --dark-color: #212529;
+  --link-color: #111;
+  --success-color: #28a745;
+  --success-hover-color: #218838;
+  --dark-green: #004d40;
+
+  /* components */
+  --brand-button-color: #7b9442;
+  --brand-button-hover-color: #5d7032;
+  --button-radius: 25px;
+  --card-border-radius: 15px;
+
+  /* motion / feel */
+  --transition-speed: .3s;
+  --zoom-transition-speed: .4s;
+  --box-shadow-light: 0 4px 15px rgba(0, 0, 0, .1);
+  --box-shadow-hover: 0 8px 25px rgba(0, 0, 0, .15);
+}
+
+/* --------------------------------------------------------------
+# GLOBAL RESET
+-------------------------------------------------------------- */
+body {
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size);
+  color: var(--body-color);
+  letter-spacing: .03rem;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color var(--transition-speed) ease;
+}
+
+  a:hover {
+  color: var(--primary-color);
+}
+
+/* --------------------------------------------------------------
+# TYPOGRAPHY
+-------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6,
+.h1,.h2,.h3,.h4,.h5,.h6 {
+  font-family: var(--heading-font);
+  font-weight: var(--heading-font-weight);
+  color: var(--heading-color); /* Default heading color, will be overridden for h1 and specific h2 */
+  margin: 25px 0; /* Default margin for all headings */
+}
+
+/* Make ALL h1 elements green and centered */
+h1, .h1 {
+  font-size: 4.5rem; 
+  color: var(--brand-green-heading) !important; /* Apply the green color to ALL h1s */
+  text-align: center; /* Generally center h1s */
+  margin-bottom: 30px; /* Consistent bottom margin for h1s */
+}
+h2,.h2 { font-size: 3.6rem; }
+h3,.h3 { font-size: 2.8rem; }
+h4,.h4 { font-size: 1.8rem; color: silver; }
+h5,.h5 { font-size: 1.4rem; letter-spacing: 1px; }
+h6,.h6 { font-size: 1rem; letter-spacing: 1px; }
+
+/* Styles specifically for the .about section */
+ 
+
+.about h1 { /* Target h1 specifically within the about section if different */
+    color: #2c5f2d; /* Specific color for this h1 */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.about p {
+    margin-bottom: 1em;
+}
+
+.about strong {
+    color: #000;
+}
+
+/* Styles for the values section (adjust as needed) */
+.container h1 { /* Targeting the h1 for "ערכי החברה" */
+    text-align: center;
+    margin-bottom: 5rem; /* From your code */
+}
+
+/* billboard override */
+.billboard-content h1 { color: #fff; }
+
+/* helper */
+.container .display-6 {
+  font-size: calc(1.375rem + 1.5vw);
+}
+@media (min-width:1200px){.container .display-6{font-size:2.5rem}}
+
+/* --------------------------------------------------------------
+# BUTTONS
+-------------------------------------------------------------- */
+.btn {
+  --bs-btn-border-radius: 0;
+  padding: 10px 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background-color var(--transition-speed) ease,transform .2s ease;
+}
+
+.btn-primary{background:#179795;border-color:#179795;color:#fff}
+.btn-primary:hover{background:#1a7e7c;border-color:#1a7e7c}
+
+.btn-common{background:var(--success-color);color:#fff}
+.btn-common:hover{background:var(--success-hover-color)}
+
+/* --------------------------------------------------------------
+# BILLBOARD (HERO VIDEO)
+-------------------------------------------------------------- */
+.billboard{position:relative;min-height:50vh;overflow:hidden}
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.billboard-content{position:relative;z-index:1;color:#fff}
+.billboard::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:0}
+
+/* --------------------------------------------------------------
+# NAVBAR
+-------------------------------------------------------------- */
+.navbar{padding-block:.5rem;transition:background-color .6s ease-out}
+.navbar .nav-link{font-size:.9rem;padding:.5rem .75rem;color:#333;transition:color var(--transition-speed) ease}
+.navbar .nav-link:hover,.navbar .nav-link.active{color:var(--primary-color)!important;font-weight:700}
+
+/* icon sizing */
+.navbar .icon svg{width:20px;height:20px}
+
+/* sticky variation */
+.navbar.sticky-top{background:var(--light-color);box-shadow:var(--box-shadow-light)}
+
+/* ---------- CATEGORY GALLERY ---------- */
+.categories { border: 0; }
+
+.cat-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--box-shadow-light);
+  transition: transform var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+}
+.cat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow-hover);
+}
+
+/* image + zoom */
+.cat-item .image-holder { overflow: hidden; border-radius: var(--card-border-radius); }
+.cat-item img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: transform var(--zoom-transition-speed) ease;
+}
+.cat-item:hover img { transform: scale(1.05); }
+
+/* overlay */
+.category-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 15px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 100%);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity var(--zoom-transition-speed) ease,
+              transform var(--zoom-transition-speed) ease;
+  pointer-events: none;          /* allow clicks to pass through */
+}
+.cat-item:hover .category-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* button */
+.product-button .btn {
+  background: var(--brand-button-color);
+  border-color: var(--brand-button-color);
+  border-radius: var(--button-radius);
+  pointer-events: auto;          /* button remains clickable */
+}
+.product-button .btn:hover {
+  background: var(--brand-button-hover-color);
+  border-color: var(--brand-button-hover-color);
+  transform: scale(1.05);
+}
+
+
+/* simple responsive helper when not using full bootstrap grid */
+.row{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.col-md-4{flex:0 0 calc(33.333% - 20px);max-width:calc(33.333% - 20px)}
+@media (max-width:768px){.col-md-4{flex:0 0 calc(50% - 20px);max-width:calc(50% - 20px)}}
+@media (max-width:576px){.col-md-4{flex:0 0 100%;max-width:100%}}
+
+/* --------------------------------------------------------------
+# FOOTER
+-------------------------------------------------------------- */
+#footer{background:#34640d;color:#f8f9fa;direction:rtl}
+.footer-logo{max-width:180px;height:auto;margin-bottom:1rem}
+#footer .widget-title{color:#fff;font-weight:700;margin-bottom:1.5rem}
+#footer p{color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.6}
+
+#footer a{color:rgba(255,255,255,.6);transition:color .3s ease}
+#footer a:hover{color:#fff;text-decoration:underline}
+
+.social-links a{color:rgba(255,255,255,.5);font-size:1.5rem;transition:color .3s ease}
+.social-links a:hover{color:#fff}
+
+#footer .form-control{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
+#footer .form-control::placeholder{color:rgba(255,255,255,.5)}
+#footer .btn-primary{background:#007bff;border-color:#7594b5}
+#footer .btn-primary:hover{background:#0056b3;border-color:#0056b3}
+#footer .border-top{border-color:rgba(255,255,255,.2)!important}
+#footer .bottom-footer p{font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* rtl utility tweaks */
+#footer .text-center{text-align:center!important}
+@media (min-width:768px){#footer .text-md-end{text-align:right!important};#footer .text-md-start{text-align:left!important}}
+@media (min-width:992px){#footer .text-lg-end{text-align:right!important};#footer .text-lg-start{text-align:left!important}}
+
+/* --------------------------------------------------------------
+# MODAL (RTL)
+-------------------------------------------------------------- */
+.modal-header{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+.modal-header .modal-title{flex-grow:1;margin:0;text-align:start}
+.modal-header .btn-close{order:1;margin-left:1rem}
+
+/* --------------------------------------------------------------
+# MISC
+-------------------------------------------------------------- */
+.features .product-image2{max-width:120px;height:auto;display:block;margin:0 auto;filter:invert(100%)}
+.cat-item{cursor:pointer}
+
+ /* --- Founder Images Styling --- */
+.founders-section h2 {
+    color: var(--brand-green-heading); /* Make the "Founders" H2 green */
+    margin-top: 0 !important; /* Remove top margin for this specific H2 to reduce gap after nav */
+    margin-bottom: 30px; /* Keep consistent bottom margin or adjust as needed */
+}
+
+
+.founder-card {
+    background-color: var(--light-color);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--box-shadow-light);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.founder-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.founder-img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    margin: 0 auto;
+    display: block;
+}
+
+.founder-card h3 {
+    color: var(--heading-color); /* You can make this green too if you prefer */
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.founder-card p {
+    font-size: 0.95em;
+    color: var(--body-color);
+}
+
+/* Optional: Adjust spacing between the h1 and the first paragraph in the about section */
+.about h1 {
+    margin-bottom: 1.5rem; /* Or use Bootstrap mb-4/mb-5 classes directly in HTML */
+}
+
+/* This rule specifically targets the first h1 in the .about section to reduce its top margin after the nav */
+.container > .about h1:first-child {
+    margin-top: 0 !important;
+}
+ 
